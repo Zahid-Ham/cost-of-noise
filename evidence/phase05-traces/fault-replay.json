@@ -1,0 +1,510 @@
+{
+  "captured_at": "2026-12-19T08:46:05.243702+00:00",
+  "fault_duration_s": 10,
+  "modes": {
+    "gateway_503": {
+      "window": {
+        "start": "2026-12-19T08:46:05.260908+00:00",
+        "end": "2026-12-19T08:46:37.739618+00:00"
+      },
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 5,
+        "pay_5xx": 15,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2148.67
+      },
+      "prometheus": {
+        "5xx_counter_delta": 15.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0960870096906914,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 14.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 14.0
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 19.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 15,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "87f6ff0fdfe2e8df8f443285c5b3ee89",
+            "8b55416c7fe4f0f2d32b33c53a5bdffd",
+            "f4c5b37222773f49c19b9d7b7131e106",
+            "c0e30ec6f8b2b692cc51d0553c86ecfe",
+            "dee7a35ce59748e15a249f76f8204e5a"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T08:46:38.238460+00:00",
+        "rules_endpoint_status": 401,
+        "alertmanager_endpoint_status": 401,
+        "rules": [],
+        "active_alertmanager_alerts": null
+      }
+    },
+    "slow_settlement": {
+      "window": {
+        "start": "2026-12-19T08:46:38.245887+00:00",
+        "end": "2026-12-19T08:47:12.776359+00:00"
+      },
+      "client_counts": {
+        "health_requests": 15,
+        "health_errors": 0,
+        "pay_requests": 5,
+        "pay_2xx": 5,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 5,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2125.69
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[35s])))",
+          "available": true,
+          "value": 2.325123997403052,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[35s]))",
+          "available": true,
+          "value": 1.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [35s]))",
+          "available": true,
+          "value": 5.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [35s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [35s]))",
+          "available": true,
+          "value": 5.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 5,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "aa52a6e7f9bba753c1064822a6a0559d",
+            "447a264d89dc37b1a6aa94b0809e2819",
+            "b2ce2fbc30122897ee683288d9a55997",
+            "f3978352f30b6d136c73233dbecae26b",
+            "4ee1aef7a5e365e0d6459d706b33229a"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T08:47:13.164644+00:00",
+        "rules_endpoint_status": 401,
+        "alertmanager_endpoint_status": 401,
+        "rules": [],
+        "active_alertmanager_alerts": null
+      }
+    },
+    "fraud_timeout": {
+      "window": {
+        "start": "2026-12-19T08:47:13.170726+00:00",
+        "end": "2026-12-19T08:47:45.627743+00:00"
+      },
+      "client_counts": {
+        "health_requests": 27,
+        "health_errors": 0,
+        "pay_requests": 9,
+        "pay_2xx": 5,
+        "pay_5xx": 4,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 4,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 22545.829999999998
+      },
+      "prometheus": {
+        "5xx_counter_delta": 4.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 2.337500625062506,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 8.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 8.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 4,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "fca1d324bdcc453d1c5df24f3562bf2d",
+            "71a74643db0522200800b7ef9c69611f",
+            "6fabaf68716e92ca9ff2f31e2f4527fd",
+            "295831e9867934984c8e348b8dd406f0"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 4,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "fca1d324bdcc453d1c5df24f3562bf2d",
+            "71a74643db0522200800b7ef9c69611f",
+            "6fabaf68716e92ca9ff2f31e2f4527fd",
+            "295831e9867934984c8e348b8dd406f0"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T08:47:45.988980+00:00",
+        "rules_endpoint_status": 401,
+        "alertmanager_endpoint_status": 401,
+        "rules": [],
+        "active_alertmanager_alerts": null
+      }
+    },
+    "silent_mismatch": {
+      "window": {
+        "start": "2026-12-19T08:47:45.998771+00:00",
+        "end": "2026-12-19T08:48:18.084846+00:00"
+      },
+      "client_counts": {
+        "health_requests": 57,
+        "health_errors": 0,
+        "pay_requests": 19,
+        "pay_2xx": 19,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 19,
+        "total_charged_inr_2xx": 30999.87000000001
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0965599003179685,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 19.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 19.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 19,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "55b766bbf61cff576e3e9deb8a63e48e",
+            "1b6cefac87dc80db0688f8085eca4300",
+            "42553780d4864d38c26494ae7c5354ca",
+            "1a7eac684481716122f25bdcce4e537b",
+            "e795ec3981b54c8bfac04b2ea756f244"
+          ]
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T08:48:18.459909+00:00",
+        "rules_endpoint_status": 401,
+        "alertmanager_endpoint_status": 401,
+        "rules": [],
+        "active_alertmanager_alerts": null
+      }
+    }
+  },
+  "restored_fault_mode": "normal"
+}

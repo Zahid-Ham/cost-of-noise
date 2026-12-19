@@ -1,0 +1,40 @@
+{
+  "captured_at": "2026-12-19T07:19:47.724267+00:00",
+  "rules_endpoint_status": 200,
+  "alertmanager_endpoint_status": 200,
+  "rules": [
+    {
+      "group": "noisy_legacy_alerts",
+      "folder": "Fintech-Noise",
+      "name": "Legacy Latency Warning (Too Sensitive - 20ms)",
+      "state": "firing",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "noisy_legacy_alerts",
+      "folder": "Fintech-Noise",
+      "name": "Duplicate Latency Check (Redundant Rule)",
+      "state": "firing",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "noisy_legacy_alerts",
+      "folder": "Fintech-Noise",
+      "name": "Traffic Active Noise Ping",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "noisy_legacy_alerts",
+      "folder": "Fintech-Noise",
+      "name": "TSDB Active Series Over 200",
+      "state": "firing",
+      "health": "ok",
+      "alerts_count": 1
+    }
+  ],
+  "active_alertmanager_alerts": 3
+}

@@ -1,0 +1,8 @@
+{
+  "captured_at": "2026-12-19T08:46:04.168845+00:00",
+  "exemplars_found_5m": 480,
+  "checked_unique_trace_ids": 20,
+  "resolved_in_tempo": 0,
+  "sampled_out_404_in_tempo": 20,
+  "note": "Exemplars are emitted on spanmetrics before tail_sampling; exemplars for sampled-out routine traces return 404 in Tempo, while retained critical/sampled traces resolve 200."
+}

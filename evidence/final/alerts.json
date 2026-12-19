@@ -1,0 +1,56 @@
+{
+  "captured_at": "2026-12-19T09:43:51.973141+00:00",
+  "rules_endpoint_status": 200,
+  "alertmanager_endpoint_status": 200,
+  "rules": [
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "Silent Settlement Mismatch \u2014 Critical",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "High-Value Payment Failure \u2014 Critical",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "Payment Gateway Availability \u2014 Critical",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "Settlement Latency Degradation \u2014 Warning",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "Fraud Service Degradation \u2014 Warning",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    },
+    {
+      "group": "KuberPay \u2014 Financial & Operational Reliability",
+      "folder": "KuberPay-Incidents",
+      "name": "Telemetry Pipeline Failure \u2014 Critical",
+      "state": "inactive",
+      "health": "ok",
+      "alerts_count": 1
+    }
+  ],
+  "active_alertmanager_alerts": 0
+}

@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-12-19T08:54:54.420985+00:00",
+  "rules": {
+    "Silent Settlement Mismatch \u2014 Critical": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    },
+    "High-Value Payment Failure \u2014 Critical": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    },
+    "Payment Gateway Availability \u2014 Critical": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    },
+    "Settlement Latency Degradation \u2014 Warning": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    },
+    "Fraud Service Degradation \u2014 Warning": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    },
+    "Telemetry Pipeline Failure \u2014 Critical": {
+      "state": "inactive",
+      "health": "ok",
+      "group": "KuberPay \u2014 Financial & Operational Reliability"
+    }
+  },
+  "false_positives_on_normal": []
+}

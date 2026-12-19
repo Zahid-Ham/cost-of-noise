@@ -1,0 +1,55 @@
+{
+  "captured_at": "2026-12-19T08:18:31.623339+00:00",
+  "normal_benchmark": {
+    "raw_email_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "redacted_email_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [133s]))",
+      "available": true,
+      "value": 140.0
+    },
+    "raw_card_last4_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "redacted_card_last4_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [133s]))",
+      "available": true,
+      "value": 140.0
+    },
+    "raw_pii_exported": false
+  },
+  "fault_replay_pii_check": {
+    "gateway_503": {
+      "raw_email": 0.0,
+      "redacted_email": 20.0,
+      "raw_card_last4": 0.0,
+      "redacted_card_last4": 20.0
+    },
+    "slow_settlement": {
+      "raw_email": 0.0,
+      "redacted_email": 5.0,
+      "raw_card_last4": 0.0,
+      "redacted_card_last4": 5.0
+    },
+    "fraud_timeout": {
+      "raw_email": 0.0,
+      "redacted_email": 8.0,
+      "raw_card_last4": 0.0,
+      "redacted_card_last4": 8.0
+    },
+    "silent_mismatch": {
+      "raw_email": 0.0,
+      "redacted_email": 20.0,
+      "raw_card_last4": 0.0,
+      "redacted_card_last4": 20.0
+    }
+  },
+  "trace_id_correlation_available": true
+}

@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-12-19T08:46:04.168845+00:00",
+  "normal_benchmark_categories": {
+    "health_probes_sent": 414,
+    "health_traces_retained_tempo": 0,
+    "high_value_sent_ge_5000": 14,
+    "high_value_retained_tempo": 14,
+    "high_value_completeness": {
+      "trace_id": "4b373075e69759bc7e6c40509c886ee9",
+      "services": [
+        "fraud-check",
+        "ledger-service",
+        "payment-gateway"
+      ],
+      "span_count": 17,
+      "complete_3_services": true
+    },
+    "total_traces_sampled_true": 25.0,
+    "total_traces_sampled_false": 622.0
+  },
+  "fault_replay_categories": {
+    "gateway_503": {
+      "client_5xx": 15,
+      "tempo_error_traces": 15
+    },
+    "slow_settlement": {
+      "client_slow": 5,
+      "tempo_slow_traces": 5
+    },
+    "fraud_timeout": {
+      "client_5xx": 4,
+      "tempo_error_traces": 4,
+      "tempo_slow_traces": 4
+    },
+    "silent_mismatch": {
+      "client_sm": 19,
+      "tempo_sm_traces": 19,
+      "completeness": {
+        "trace_id": "55b766bbf61cff576e3e9deb8a63e48e",
+        "services": [
+          "fraud-check",
+          "ledger-service",
+          "payment-gateway"
+        ],
+        "span_count": 17,
+        "complete_3_services": true
+      }
+    }
+  }
+}

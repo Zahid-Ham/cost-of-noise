@@ -9,11 +9,15 @@ prometheus.scrape "fintech_services" {
     { "__address__" = "fraud-check:8013",     "service" = "fraud-check"     },
   ]
   scrape_interval = "10s"
-  forward_to      = [prometheus.relabel.passthrough.receiver]
+  forward_to      = [prometheus.relabel.drop_unbounded_labels.receiver]
 }
 
-prometheus.relabel "passthrough" {
-  // Currently forwards ALL unbounded labels (user_id, tx_id, request_id, instance_ip).
+prometheus.relabel "drop_unbounded_labels" {
+  // Defensive safeguard: ensure unbounded labels never reach Prometheus even if re-introduced.
+  rule {
+    action = "labeldrop"
+    regex  = "user_id|tx_id|request_id|instance_ip"
+  }
   forward_to = [prometheus.remote_write.local.receiver]
 }
 
@@ -31,8 +35,157 @@ otelcol.receiver.otlp "default" {
     endpoint = "0.0.0.0:4318"
   }
   output {
+    // Branch traces into spanmetrics BEFORE tail_sampling so RED metrics stay 100% exact.
+    traces = [
+      otelcol.connector.spanmetrics.default.input,
+      otelcol.processor.transform.tag_high_value.input,
+    ]
+    logs = [otelcol.processor.batch.default.input]
+  }
+}
+
+otelcol.connector.spanmetrics "default" {
+  histogram {
+    explicit {
+      buckets = ["10ms", "25ms", "50ms", "100ms", "250ms", "500ms", "1s", "2.5s", "5s"]
+    }
+  }
+
+  dimension {
+    name = "http.route"
+  }
+  dimension {
+    name = "http.status_code"
+  }
+
+  exemplars {
+    enabled = true
+  }
+
+  metrics_flush_interval = "5s"
+
+  output {
+    metrics = [otelcol.exporter.prometheus.spanmetrics.input]
+  }
+}
+
+otelcol.exporter.prometheus "spanmetrics" {
+  forward_to = [prometheus.remote_write.local.receiver]
+}
+
+otelcol.processor.transform "tag_high_value" {
+  // OTel tail_sampling numeric_attribute only evaluates int64; tag float64 amount_inr >= 5000.0 as bool.
+  error_mode = "ignore"
+  trace_statements {
+    context = "span"
+    statements = [
+      `set(attributes["fintech.high_value"], true) where attributes["fintech.amount_inr"] >= 5000.0`,
+    ]
+  }
+  output {
+    traces = [otelcol.processor.tail_sampling.default.input]
+  }
+}
+
+otelcol.processor.tail_sampling "default" {
+  decision_wait               = "10s"
+  num_traces                  = 10000
+  expected_new_traces_per_sec = 50
+
+  // 1. Retain 100% of OpenTelemetry ERROR status traces
+  policy {
+    name = "retain_otel_errors"
+    type = "status_code"
+    status_code {
+      status_codes = ["ERROR"]
+    }
+  }
+
+  // 2. Retain 100% of explicit error=true spans
+  policy {
+    name = "retain_error_attribute"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "error"
+      value = true
+    }
+  }
+
+  // 3. Retain 100% of HTTP 5xx traces (502/503/504)
+  policy {
+    name = "retain_http_5xx"
+    type = "numeric_attribute"
+    numeric_attribute {
+      key       = "http.status_code"
+      min_value = 500
+      max_value = 599
+    }
+  }
+
+  // 4. Retain 100% of slow traces (>800ms)
+  policy {
+    name = "retain_slow_gt_800ms"
+    type = "latency"
+    latency {
+      threshold_ms = 800
+    }
+  }
+
+  // 5. Retain 100% of high-value INR payments (>= 5000 INR via transform tag)
+  policy {
+    name = "retain_high_value_inr"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.high_value"
+      value = true
+    }
+  }
+
+  // 6. Retain 100% of silent settlement mismatches (HTTP 200)
+  policy {
+    name = "retain_silent_mismatch"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.silent_mismatch"
+      value = true
+    }
+  }
+
+  // 7. Retain 100% of ledger divergence traces
+  policy {
+    name = "retain_ledger_mismatch"
+    type = "boolean_attribute"
+    boolean_attribute {
+      key   = "fintech.ledger_mismatch"
+      value = true
+    }
+  }
+
+  // 8. Sample ~10% of routine successful /pay traces; routine /health traces are dropped.
+  policy {
+    name = "sample_routine_pay_10pct"
+    type = "and"
+    and {
+      and_sub_policy {
+        name = "is_pay_route"
+        type = "string_attribute"
+        string_attribute {
+          key    = "http.route"
+          values = ["/pay"]
+        }
+      }
+      and_sub_policy {
+        name = "prob_10pct"
+        type = "probabilistic"
+        probabilistic {
+          sampling_percentage = 10
+        }
+      }
+    }
+  }
+
+  output {
     traces = [otelcol.processor.batch.default.input]
-    logs   = [otelcol.processor.batch.default.input]
   }
 }
 
@@ -40,9 +193,7 @@ otelcol.processor.batch "default" {
   send_batch_size = 512
   timeout         = "2s"
   output {
-    // Currently sends 100% of traces (including /health and routine healthy calls) to Tempo.
     traces = [otelcol.exporter.otlp.tempo.input]
-    // Currently ships 100% of DEBUG heartbeats and unredacted payload logs to Loki.
     logs   = [otelcol.exporter.loki.default.input]
   }
 }
@@ -57,11 +208,42 @@ otelcol.exporter.otlp "tempo" {
 }
 
 otelcol.exporter.loki "default" {
-  forward_to = [loki.process.passthrough.receiver]
+  forward_to = [loki.process.filter_and_redact.receiver]
 }
 
-loki.process "passthrough" {
-  // Add stage.drop / stage.replace rules here to cut noisy DEBUG logs and redact PII.
+loki.process "filter_and_redact" {
+  // Protection rule: only evaluate noisy heartbeat_ok / health_probe drops on DEBUG logs.
+  // WARN, ERROR, INFO, and SILENT_SETTLEMENT_MISMATCH logs bypass these drop stages.
+  stage.match {
+    selector = "{level=\"DEBUG\"}"
+
+    stage.drop {
+      expression          = ".*\"body\":\"heartbeat_ok .*"
+      drop_counter_reason = "debug_heartbeat"
+    }
+
+    stage.drop {
+      expression          = ".*\"body\":\"health_probe status=ok .*"
+      drop_counter_reason = "health_probe_ok"
+    }
+  }
+
+  // Redact customer email and card_last4 metadata before Loki storage.
+  stage.replace {
+    expression = "email=([^\\s\"\\\\]+)"
+    replace    = "[REDACTED_EMAIL]"
+  }
+
+  stage.replace {
+    expression = "([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})"
+    replace    = "[REDACTED_EMAIL]"
+  }
+
+  stage.replace {
+    expression = "card_last4=(\\d{4})"
+    replace    = "****"
+  }
+
   forward_to = [loki.write.default.receiver]
 }
 

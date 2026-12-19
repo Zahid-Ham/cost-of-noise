@@ -1,0 +1,707 @@
+{
+  "captured_at": "2026-12-19T09:43:51.973230+00:00",
+  "fault_duration_s": 10,
+  "modes": {
+    "gateway_503": {
+      "window": {
+        "start": "2026-12-19T09:43:51.980463+00:00",
+        "end": "2026-12-19T09:44:24.066228+00:00"
+      },
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 9,
+        "pay_5xx": 11,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 3655.95
+      },
+      "prometheus": {
+        "5xx_counter_delta": 11.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0868334666800013,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 11.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 11.0
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 19.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 9,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "330094b8ec9e1eb04a9f72860d7dba91",
+            "ace5db3da6257b79542eb52532b4e93f",
+            "5bfef3ed3a9be71b6542a460ff1056e7",
+            "aa8df51e8385351334e12aeb8c6ccdf9",
+            "7915a1bd1217c1dda09a71c1dc9fc292"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T09:44:24.366036+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Silent Settlement Mismatch \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "High-Value Payment Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Payment Gateway Availability \u2014 Critical",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Settlement Latency Degradation \u2014 Warning",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Fraud Service Degradation \u2014 Warning",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Telemetry Pipeline Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 1
+      }
+    },
+    "slow_settlement": {
+      "window": {
+        "start": "2026-12-19T09:44:24.382704+00:00",
+        "end": "2026-12-19T09:44:56.514140+00:00"
+      },
+      "client_counts": {
+        "health_requests": 15,
+        "health_errors": 0,
+        "pay_requests": 5,
+        "pay_2xx": 5,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 5,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2125.69
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 2.4000012500625028,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 4.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 5,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "8eb63e6e56789b38647b7f56823b1f79",
+            "194a9491619fbbc26e531eedfad8d68a",
+            "7bf42bf3059b80dd5df53b4bcdb92410",
+            "25d35411350a59c7d34d942d3abbb3a5",
+            "f38c32e37e3848d3c6308b16aa2b46c"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T09:44:56.861922+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Silent Settlement Mismatch \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "High-Value Payment Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Payment Gateway Availability \u2014 Critical",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Settlement Latency Degradation \u2014 Warning",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Fraud Service Degradation \u2014 Warning",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Telemetry Pipeline Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 2
+      }
+    },
+    "fraud_timeout": {
+      "window": {
+        "start": "2026-12-19T09:44:56.867862+00:00",
+        "end": "2026-12-19T09:45:28.900679+00:00"
+      },
+      "client_counts": {
+        "health_requests": 24,
+        "health_errors": 0,
+        "pay_requests": 8,
+        "pay_2xx": 4,
+        "pay_5xx": 4,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 4,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 22881.37
+      },
+      "prometheus": {
+        "5xx_counter_delta": 4.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 2.3875006250312514,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 8.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 8.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 4,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "3edd9a00b32d5dcc88393e777fb6b19e",
+            "99ff446f8e6ee36ffc1b89520d26aa0a",
+            "209a4a45b7f0d291e87830bb829bc7f4",
+            "9a9e2ec2d956281cdea525f335598b11"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 4,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "3edd9a00b32d5dcc88393e777fb6b19e",
+            "99ff446f8e6ee36ffc1b89520d26aa0a",
+            "209a4a45b7f0d291e87830bb829bc7f4",
+            "9a9e2ec2d956281cdea525f335598b11"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T09:45:29.141052+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Silent Settlement Mismatch \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "High-Value Payment Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Payment Gateway Availability \u2014 Critical",
+            "state": "pending",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Settlement Latency Degradation \u2014 Warning",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Fraud Service Degradation \u2014 Warning",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Telemetry Pipeline Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 2
+      }
+    },
+    "silent_mismatch": {
+      "window": {
+        "start": "2026-12-19T09:45:29.152049+00:00",
+        "end": "2026-12-19T09:46:01.309050+00:00"
+      },
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 20,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 20,
+        "total_charged_inr_2xx": 31215.44000000001
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0757536802539129,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 20.0
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "ledger_divergence_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"ledger_amount_divergence\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "fraud_timeout_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"fraud_model_timeout\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "gateway_rejected_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"payment_gateway_rejected\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "raw_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_email_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [32s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "raw_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [32s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        },
+        "redacted_card_last4_occurrences": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [32s]))",
+          "available": true,
+          "value": 19.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 20,
+          "limit": 20,
+          "truncated": true,
+          "sample_trace_ids": [
+            "e487ced45d25ea309b81bcffab3a060b",
+            "8d6a34c5721fe4d8daf6ffb5ebbac75f",
+            "843fd8efeee0cf13a09a74658b43100e",
+            "65465b483d2d970de0335cd6f479d469",
+            "eff88a9424cedb237801f0c94c28dabc"
+          ]
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T09:46:01.610715+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Silent Settlement Mismatch \u2014 Critical",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "High-Value Payment Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Payment Gateway Availability \u2014 Critical",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Settlement Latency Degradation \u2014 Warning",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Fraud Service Degradation \u2014 Warning",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "KuberPay \u2014 Financial & Operational Reliability",
+            "folder": "KuberPay-Incidents",
+            "name": "Telemetry Pipeline Failure \u2014 Critical",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 4
+      }
+    }
+  },
+  "restored_fault_mode": "normal"
+}

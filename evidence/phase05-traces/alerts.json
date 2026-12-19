@@ -1,0 +1,7 @@
+{
+  "captured_at": "2026-12-19T08:46:05.243611+00:00",
+  "rules_endpoint_status": 401,
+  "alertmanager_endpoint_status": 401,
+  "rules": [],
+  "active_alertmanager_alerts": null
+}

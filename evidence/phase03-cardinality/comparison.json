@@ -1,0 +1,52 @@
+{
+  "baseline_ref": "evidence/baseline/metrics.json",
+  "phase03_ref": "evidence/phase03-cardinality/metrics.json",
+  "metrics": {
+    "fintech_http_requests_total_active_series": {
+      "baseline": 2076.0,
+      "phase03_active_exposed": 3,
+      "phase03_prom_last_30s": 3.0,
+      "reduction_pct": 99.86
+    },
+    "fintech_payment_volume_inr_total_active_series": {
+      "baseline": 692.0,
+      "phase03_active_exposed": 12,
+      "phase03_prom_last_30s": 12.0,
+      "reduction_pct": 98.27
+    },
+    "removed_label_cardinality_on_targets": {
+      "baseline": {
+        "user_id": 514,
+        "tx_id": 692,
+        "request_id": 2076,
+        "instance_ip": 3
+      },
+      "phase03": {
+        "user_id": 0,
+        "tx_id": 0,
+        "request_id": 0,
+        "instance_ip": 0
+      }
+    },
+    "tsdb_head_series_growth_per_window": {
+      "baseline_delta": 1254.0,
+      "phase03_delta": 29.0,
+      "reduction_pct": 97.69,
+      "note": "Total prometheus_tsdb_head_series (6984 -> 11725) includes 6h historical baseline series because volumes were preserved."
+    },
+    "sample_ingestion_rate_per_s": {
+      "baseline": 606.545,
+      "phase03": 108.584,
+      "reduction_pct": 82.1
+    },
+    "samples_per_pay_request": {
+      "baseline": 574.221,
+      "phase03": 102.693,
+      "reduction_pct": 82.12
+    },
+    "p95_latency_s": {
+      "baseline": 0.0927,
+      "phase03": 0.0922
+    }
+  }
+}

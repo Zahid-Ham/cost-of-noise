@@ -1,0 +1,133 @@
+{
+  "captured_at": "2026-12-19T08:18:32.273058+00:00",
+  "modes": {
+    "gateway_503": {
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 5,
+        "pay_5xx": 15,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2451.7400000000002
+      },
+      "prometheus": {
+        "5xx_counter_delta": 15.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 0.09081183757905428,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki_protected_counts": {
+        "error_logs": 15.0,
+        "warn_logs": 1.0,
+        "silent_mismatch_logs": 0.0,
+        "ledger_divergence_logs": 0.0,
+        "fraud_timeout_logs": 0.0,
+        "gateway_rejected_logs": 15.0
+      }
+    },
+    "slow_settlement": {
+      "client_counts": {
+        "health_requests": 15,
+        "health_errors": 0,
+        "pay_requests": 5,
+        "pay_2xx": 5,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 5,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2125.69
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 2.2899999999999996,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki_protected_counts": {
+        "error_logs": 0.0,
+        "warn_logs": 1.0,
+        "silent_mismatch_logs": 0.0,
+        "ledger_divergence_logs": 0.0,
+        "fraud_timeout_logs": 0.0,
+        "gateway_rejected_logs": 0.0
+      }
+    },
+    "fraud_timeout": {
+      "client_counts": {
+        "health_requests": 24,
+        "health_errors": 0,
+        "pay_requests": 8,
+        "pay_2xx": 4,
+        "pay_5xx": 4,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 4,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 22811.73
+      },
+      "prometheus": {
+        "5xx_counter_delta": 4.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 2.3439011276447337,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "loki_protected_counts": {
+        "error_logs": 4.0,
+        "warn_logs": 1.0,
+        "silent_mismatch_logs": 0.0,
+        "ledger_divergence_logs": 0.0,
+        "fraud_timeout_logs": 4.0,
+        "gateway_rejected_logs": 0.0
+      }
+    },
+    "silent_mismatch": {
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 20,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 20,
+        "total_charged_inr_2xx": 31215.44000000001
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 0.09052644458948743,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 20.0
+      },
+      "loki_protected_counts": {
+        "error_logs": 20.0,
+        "warn_logs": 21.0,
+        "silent_mismatch_logs": 20.0,
+        "ledger_divergence_logs": 20.0,
+        "fraud_timeout_logs": 0.0,
+        "gateway_rejected_logs": 0.0
+      }
+    }
+  }
+}

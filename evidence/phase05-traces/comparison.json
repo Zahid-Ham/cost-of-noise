@@ -1,0 +1,25 @@
+{
+  "baseline_ref": "evidence/baseline/traces.json",
+  "phase05_ref": "evidence/phase05-traces/traces.json",
+  "metrics": {
+    "received_spans_delta": {
+      "baseline": 3757.0,
+      "phase05": 3746.0
+    },
+    "exported_spans_delta": {
+      "baseline": 3757.0,
+      "phase05": 425.0,
+      "reduction_pct": 88.69
+    },
+    "exported_spans_per_sec": {
+      "baseline": 28.346,
+      "phase05": 2.982,
+      "reduction_pct": 89.48
+    },
+    "spans_exported_per_pay_request": {
+      "baseline": 26.836,
+      "phase05": 3.08,
+      "reduction_pct": 88.52
+    }
+  }
+}

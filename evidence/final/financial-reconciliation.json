@@ -1,0 +1,9 @@
+{
+  "captured_at": "2026-12-19T09:43:51.270400+00:00",
+  "client_pay_requests": 140,
+  "prometheus_gateway_pay_requests_delta": 150.0,
+  "spanmetrics_pay_calls_delta": 142.0,
+  "client_charged_inr_2xx": 263723.26,
+  "prometheus_gateway_ok_inr_delta": 297369.49,
+  "inr_exact_match": false
+}

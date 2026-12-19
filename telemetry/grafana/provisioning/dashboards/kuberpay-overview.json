@@ -1,0 +1,532 @@
+{
+  "uid": "kuberpay-overview",
+  "title": "KuberPay \u2014 Executive Optimisation Overview",
+  "description": "Executive cost-cut scorecard and live operational health",
+  "tags": [
+    "kuberpay",
+    "cost-of-noise"
+  ],
+  "style": "light",
+  "timezone": "browser",
+  "editable": true,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "links": [
+    {
+      "title": "01 Overview",
+      "url": "/d/kuberpay-overview/kuberpay-executive-optimisation-overview",
+      "type": "link",
+      "icon": "dashboard",
+      "keepTime": true
+    },
+    {
+      "title": "02 Metrics",
+      "url": "/d/kuberpay-metrics/kuberpay-metric-cardinality-intelligence",
+      "type": "link",
+      "icon": "bolt",
+      "keepTime": true
+    },
+    {
+      "title": "03 Logs & PII",
+      "url": "/d/kuberpay-logs/kuberpay-log-noise-and-privacy-intelligence",
+      "type": "link",
+      "icon": "doc",
+      "keepTime": true
+    },
+    {
+      "title": "04 Traces & RED",
+      "url": "/d/kuberpay-traces/kuberpay-trace-sampling-intelligence",
+      "type": "link",
+      "icon": "compass",
+      "keepTime": true
+    },
+    {
+      "title": "05 Incidents",
+      "url": "/d/kuberpay-incidents/kuberpay-financial-integrity-and-incident-command-center",
+      "type": "link",
+      "icon": "bell",
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Recorded Cost-Cut Benchmarks vs. Live Operational State",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 2,
+      "type": "text",
+      "title": "Phase-Specific Scorecard (Recorded)",
+      "description": "Measured savings from controlled 120s benchmarks",
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Final Combined Pipeline vs. Baseline (`seed=2026`, `120s`, `0.75s`)\n*(Final run includes `spanmetrics` + exemplars + `fintech_high_value_payments_total`; Phase 03 isolated metric-only sample cut was -82.1%.)*\n\n| Signal | Baseline | Final Optimised | Measured Reduction |\n|---|---:|---:|---:|\n| **Active HTTP Series** | 2076 | 6 | **-99.71%** |\n| **TSDB Series Growth (120s)** | +1254 | +0 | **-100.0%** |\n| **Whole-Pipeline Samples/s** | 606.545 /s | 292.987 /s | **-51.7%** |\n| **Loki Log-Content Bytes** | 1,135,099 B | 751,989 B | **-33.75%** |\n| **Alloy Compressed Wire Bytes** | 179,014 B | 111,409 B | **-37.77%** |\n| **Tempo Exported Spans** | 3,757 | 527 | **-85.97%** |\n| **Tempo Span Rate** | 28.346 /s | 3.697 /s | **-86.96%** |\n"
+      }
+    },
+    {
+      "id": 3,
+      "type": "text",
+      "title": "Accuracy, Privacy & Alerts (Recorded)",
+      "description": "Verified reconciliation, PII masking, trace retention, and alerting",
+      "gridPos": {
+        "x": 12,
+        "y": 1,
+        "w": 12,
+        "h": 9
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "### Final Accuracy, Privacy, Retention & Alert Readiness\n- **Financial Reconciliation**: Phase 03 exact match (`140/140`, `\u20b9263,723.26`); Final scrape-window delta `150` vs `140` client (`+10` pre-pause scrape overlap).\n- **PII Masking**: Raw `email=` `0` (`140` redacted to `[REDACTED_EMAIL]`); Raw `card_last4=` `0` (`140` redacted to `****`).\n- **Critical Trace Retention (Final)**: High-Value `>= \u20b95,000` `14/14` (**100%**); `slow_settlement` `5/5` (**100%**); `fraud_timeout` `4/4` (**100%**); `silent_mismatch` `20/20` (**100%**); `gateway_503` `9/11` in search window.\n- **Alert Readiness & MCP**: `4` noisy rules removed \u2192 `6` actionable rules (`0` false positives); official `mcp/grafana` connected (`65` tools).\n"
+      }
+    },
+    {
+      "id": 4,
+      "type": "row",
+      "title": "Live Operational Health & Active Signals",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 10,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "HTTP Series",
+      "description": "Current active series for fintech_http_requests_total",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "count(last_over_time(fintech_http_requests_total[30s]))",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 50
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Sample Rate",
+      "description": "Prometheus TSDB head samples appended per second",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(prometheus_tsdb_head_samples_appended_total[1m]))",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": " samples/s",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "type": "stat",
+      "title": "Alloy Health",
+      "description": "Healthy (1) or Unavailable (0)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "max(up{job=\"alloy\"}) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          },
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Unavailable",
+                  "color": "red",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Healthy",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "stat",
+      "title": "Gateway 5xx",
+      "description": "Current POST /pay HTTP 5xx error ratio",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(sum(rate(fintech_http_requests_total{service=\"payment-gateway\",endpoint=\"/pay\",status_code=~\"5..\"}[1m])) / sum(rate(fintech_http_requests_total{service=\"payment-gateway\",endpoint=\"/pay\"}[1m]))) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "decimals": 2,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.05
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "stat",
+      "title": "Mismatch (5m)",
+      "description": "HTTP 200 silent settlement mismatches in last 5m",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(increase(fintech_silent_settlement_mismatch_total[5m])) or vector(0)",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "stat",
+      "title": "Span Cut %",
+      "description": "Percentage of spans dropped by tail_sampling (1m)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 11,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "(1 - (sum(rate(otelcol_exporter_sent_spans_total[1m])) / sum(rate(otelcol_receiver_accepted_spans_total[1m])))) * 100",
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "amber",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 70
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "timeseries",
+      "title": "Request Rate by Service (Spanmetrics)",
+      "description": "Unsampled request rate derived from spanmetrics before tail sampling",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 15,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (service_name) (rate(traces_span_metrics_calls_total{span_kind=\"SPAN_KIND_SERVER\",http_route!=\"/metrics\"}[1m]))",
+          "legendFormat": "{{service_name}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 12,
+            "stacking": {
+              "mode": "none"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "alertlist",
+      "title": "Live Grafana Unified Alerts",
+      "description": "Current state of provisioned KuberPay alerts",
+      "gridPos": {
+        "x": 12,
+        "y": 15,
+        "w": 12,
+        "h": 8
+      },
+      "options": {
+        "showOptions": "current",
+        "stateFilter": {
+          "firing": true,
+          "pending": true,
+          "noData": true,
+          "normal": true,
+          "error": true
+        },
+        "sortOrder": 1,
+        "dashboardAlerts": false,
+        "groupMode": "default"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "component": "otelcol.processor.tail_sampling.default",
+  "decision_wait": "10s",
+  "num_traces": 10000,
+  "expected_new_traces_per_sec": 50,
+  "pre_processor": "otelcol.processor.transform.tag_high_value (sets fintech.high_value=true where fintech.amount_inr >= 5000.0)",
+  "policies": [
+    "retain_otel_errors (status_code=ERROR)",
+    "retain_error_attribute (error=true)",
+    "retain_http_5xx (http.status_code 500..599)",
+    "retain_slow_gt_800ms (latency > 800ms)",
+    "retain_high_value_inr (fintech.high_value=true)",
+    "retain_silent_mismatch (fintech.silent_mismatch=true)",
+    "retain_ledger_mismatch (fintech.ledger_mismatch=true)",
+    "sample_routine_pay_10pct (http.route=/pay AND probabilistic 10%)"
+  ],
+  "health_check_behavior": "Routine /health traces match no policy and are dropped; failed or slow /health traces match critical policies and are retained 100%."
+}

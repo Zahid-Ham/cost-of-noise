@@ -1,0 +1,20 @@
+{
+  "captured_at": "2026-12-19T08:46:04.168845+00:00",
+  "spanmetrics_names": [
+    "traces_span_metrics_calls_total",
+    "traces_span_metrics_duration_milliseconds_bucket",
+    "traces_span_metrics_duration_milliseconds_count",
+    "traces_span_metrics_duration_milliseconds_sum"
+  ],
+  "reconciliation": {
+    "client_pay_requests": 138,
+    "prometheus_gateway_pay_requests_delta": 151.0,
+    "spanmetrics_pay_calls_delta": 144.0
+  },
+  "latency_quantiles_gateway_pay_ms": {
+    "p50_ms": 75.0,
+    "p95_ms": 1281.25,
+    "p99_ms": 2256.25
+  },
+  "unsampled_prometheus_p95_s": 0.0931
+}

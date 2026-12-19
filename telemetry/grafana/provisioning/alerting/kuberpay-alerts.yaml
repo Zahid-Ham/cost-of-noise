@@ -1,0 +1,303 @@
+apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: grafana-default-email
+    group_by: ["alertname", "service", "severity"]
+    group_wait: 10s
+    group_interval: 30s
+    repeat_interval: 1h
+
+groups:
+  - orgId: 1
+    name: KuberPay — Financial & Operational Reliability
+    folder: KuberPay-Incidents
+    interval: 10s
+    rules:
+      - uid: kuberpay_silent_mismatch_crit
+        title: "Silent Settlement Mismatch — Critical"
+        condition: C
+        for: 0s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+          service: payment-gateway
+          category: financial_integrity
+        annotations:
+          summary: "Silent settlement mismatch detected on HTTP 200 payments"
+          impact: "Customers are charged full INR while ledger-service posts divergent settled amounts."
+          investigation: "Query Loki {service_name=~\"payment-gateway|ledger-service\"} |= \"SILENT_SETTLEMENT_MISMATCH\" and Tempo {span.fintech.silent_mismatch=true}."
+          runbook_url: "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D~%5C%22payment-gateway%7Cledger-service%5C%22%7D%20%7C%3D%20%5C%22SILENT_SETTLEMENT_MISMATCH%5C%22%22%7D%5D"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: sum(increase(fintech_silent_settlement_mismatch_total[1m]))
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+              refId: C
+
+      - uid: kuberpay_high_value_failure_crit
+        title: "High-Value Payment Failure — Critical"
+        condition: C
+        for: 10s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+          service: payment-gateway
+          category: financial_availability
+        annotations:
+          summary: "High-value INR (>= 5000) payment failure ratio exceeds 5%"
+          impact: "High-value merchant settlements are failing with HTTP 5xx."
+          investigation: "Query Loki {service_name=\"payment-gateway\", level=\"ERROR\"} and Tempo {span.fintech.high_value=true && status=error}."
+          runbook_url: "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22tempo%22,%7B%22query%22:%22%7Bspan.fintech.high_value%3Dtrue%20%26%26%20status%3Derror%7D%22%7D%5D"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 180
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: (sum(rate(fintech_high_value_payments_total{status="error"}[2m])) / sum(rate(fintech_high_value_payments_total[2m]))) and (sum(increase(fintech_high_value_payments_total[2m])) >= 2)
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 180
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 180
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0.05]
+              refId: C
+
+      - uid: kuberpay_gateway_availability_crit
+        title: "Payment Gateway Availability — Critical"
+        condition: C
+        for: 10s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: critical
+          service: payment-gateway
+          category: availability
+        annotations:
+          summary: "Payment Gateway POST /pay HTTP 5xx error ratio exceeds 5%"
+          impact: "Checkout payment authorizations are failing for customers."
+          investigation: "Query Loki {service_name=\"payment-gateway\", level=\"ERROR\"} |= \"payment_gateway_rejected\" and Tempo {resource.service.name=\"payment-gateway\" && status=error}."
+          runbook_url: "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D%5C%22payment-gateway%5C%22,level%3D%5C%22ERROR%5C%22%7D%22%7D%5D"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: (sum(rate(fintech_http_requests_total{service="payment-gateway",endpoint="/pay",status_code=~"5.."}[1m])) / sum(rate(fintech_http_requests_total{service="payment-gateway",endpoint="/pay"}[1m]))) and (sum(increase(fintech_http_requests_total{service="payment-gateway",endpoint="/pay"}[1m])) >= 5)
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0.05]
+              refId: C
+
+      - uid: kuberpay_settlement_latency_warn
+        title: "Settlement Latency Degradation — Warning"
+        condition: C
+        for: 10s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+          service: payment-gateway
+          category: latency
+        annotations:
+          summary: "Payment Gateway POST /pay p95 server latency exceeds 800ms"
+          impact: "Slow settlement degrades checkout experience and risks upstream timeouts."
+          investigation: "Query Tempo {resource.service.name=\"payment-gateway\" && duration>800ms} and check fintech.settlement_delay_s."
+          runbook_url: "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22tempo%22,%7B%22query%22:%22%7Bresource.service.name%3D%5C%22payment-gateway%5C%22%20%26%26%20duration%3E800ms%7D%22%7D%5D"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: histogram_quantile(0.95, sum by (le) (rate(traces_span_metrics_duration_milliseconds_bucket{service_name="payment-gateway",http_route="/pay",span_kind="SPAN_KIND_SERVER"}[1m]))) and (sum(increase(traces_span_metrics_calls_total{service_name="payment-gateway",http_route="/pay",span_kind="SPAN_KIND_SERVER"}[1m])) >= 5)
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [800]
+              refId: C
+
+      - uid: kuberpay_fraud_degradation_warn
+        title: "Fraud Service Degradation — Warning"
+        condition: C
+        for: 10s
+        noDataState: OK
+        execErrState: Error
+        labels:
+          severity: warning
+          service: fraud-check
+          category: dependency
+        annotations:
+          summary: "Fraud Check HTTP 504 timeout ratio exceeds 5%"
+          impact: "Fraud scoring timeouts block payment authorizations and trigger gateway 502 errors."
+          investigation: "Query Loki {service_name=\"fraud-check\", level=\"ERROR\"} |= \"fraud_model_timeout\" and Tempo {resource.service.name=\"fraud-check\" && span.http.status_code>=500}."
+          runbook_url: "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D%5C%22fraud-check%5C%22,level%3D%5C%22ERROR%5C%22%7D%22%7D%5D"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: (sum(rate(fintech_http_requests_total{service="fraud-check",endpoint="/fraud/score",status_code="504"}[1m])) / sum(rate(fintech_http_requests_total{service="fraud-check",endpoint="/fraud/score"}[1m]))) and (sum(increase(fintech_http_requests_total{service="fraud-check",endpoint="/fraud/score"}[1m])) >= 5)
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0.05]
+              refId: C
+
+      - uid: kuberpay_telemetry_pipeline_crit
+        title: "Telemetry Pipeline Failure — Critical"
+        condition: C
+        for: 10s
+        noDataState: Alerting
+        execErrState: Alerting
+        labels:
+          severity: critical
+          service: alloy
+          category: observability
+        annotations:
+          summary: "Grafana Alloy target down or telemetry export failures detected"
+          impact: "Observability blind spot: metrics, logs, or traces may be lost."
+          investigation: "Check Alloy container health, http://localhost:12345/-/ready, and otelcol_exporter_send_failed_spans_total."
+          runbook_url: "http://localhost:12345/"
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: prometheus
+            model:
+              expr: (1 - (max(up{job="alloy"}) or vector(0))) + clamp_max((sum(rate(otelcol_exporter_send_failed_spans_total[1m])) or vector(0)), 1) + clamp_max((sum(rate(prometheus_remote_storage_samples_failed_total[1m])) or vector(0)), 1)
+              refId: A
+          - refId: B
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              reducer: last
+              expression: A
+              refId: B
+          - refId: C
+            relativeTimeRange:
+              from: 120
+              to: 0
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+              refId: C

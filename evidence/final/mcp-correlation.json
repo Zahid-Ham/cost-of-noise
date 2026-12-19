@@ -1,0 +1,47 @@
+{
+  "tx_id": "tx_799f7aa931b1",
+  "trace_id": "165605802a3d1349d4db1f4f479de8ec",
+  "mcp_loki_query_used": "{service_name=~\"payment-gateway|ledger-service\"} |= \"tx_799f7aa931b1\"",
+  "mcp_prometheus_query_used": "sum by (corridor) (increase(fintech_silent_settlement_mismatch_total[2m]))",
+  "mcp_alert_state": "Silent Settlement Mismatch \u2014 Critical: firing",
+  "tempo_api_fallback_note": "mcp/grafana has no direct Tempo query tool; trace retrieved via Tempo HTTP API /api/traces/{trace_id}.",
+  "tempo_trace_verified": true,
+  "services": [
+    "fraud-check",
+    "ledger-service",
+    "payment-gateway"
+  ],
+  "span_count": 17,
+  "fintech_attributes": {
+    "fintech.tx_id": {
+      "stringValue": "tx_799f7aa931b1"
+    },
+    "fintech.amount_inr": {
+      "doubleValue": 6500
+    },
+    "fintech.risk_score": {
+      "doubleValue": 0.348
+    },
+    "fintech.high_value": {
+      "boolValue": true
+    },
+    "fintech.ledger_mismatch": {
+      "boolValue": true
+    },
+    "fintech.corridor": {
+      "stringValue": "upi_collect"
+    },
+    "fintech.fault_mode": {
+      "stringValue": "silent_mismatch"
+    },
+    "fintech.silent_mismatch": {
+      "boolValue": true
+    },
+    "fintech.charged_inr": {
+      "doubleValue": 6500
+    },
+    "fintech.settled_inr": {
+      "doubleValue": 650
+    }
+  }
+}

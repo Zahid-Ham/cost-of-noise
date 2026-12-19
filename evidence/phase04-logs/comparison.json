@@ -1,0 +1,42 @@
+{
+  "baseline_ref": "evidence/baseline/logs.json",
+  "phase04_ref": "evidence/phase04-logs/logs.json",
+  "workload": {
+    "baseline_pay_requests": 140,
+    "phase04_pay_requests": 140
+  },
+  "metrics": {
+    "loki_content_bytes_over_time": {
+      "baseline": 1135099.0,
+      "phase04": 751989.0,
+      "reduction_pct": 33.75
+    },
+    "bytes_per_payment_request": {
+      "baseline": 8107.85,
+      "phase04": 5371.35,
+      "reduction_pct": 33.75
+    },
+    "compressed_alloy_wire_bytes": {
+      "baseline": 179014.0,
+      "phase04": 111417.0,
+      "reduction_pct": 37.76
+    },
+    "total_log_records": {
+      "baseline": 1732.0,
+      "phase04": 1120.0,
+      "reduction_pct": 35.33
+    },
+    "eligible_noise_logs": {
+      "debug_heartbeats": {
+        "baseline": 192.0,
+        "phase04": 0.0,
+        "reduction_pct": 100.0
+      },
+      "health_probes": {
+        "baseline": 420.0,
+        "phase04": 0.0,
+        "reduction_pct": 100.0
+      }
+    }
+  }
+}

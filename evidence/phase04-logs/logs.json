@@ -1,0 +1,130 @@
+{
+  "captured_at": "2026-12-19T08:18:31.623339+00:00",
+  "window_sec": 133,
+  "loki_content_bytes_over_time": {
+    "query": "sum(bytes_over_time({service_name=~\".+\"}[133s]))",
+    "available": true,
+    "value": 751989.0
+  },
+  "loki_total_log_records": {
+    "query": "sum(count_over_time({service_name=~\".+\"}[133s]))",
+    "available": true,
+    "value": 1120.0
+  },
+  "alloy_wire_ingestion": {
+    "loki_write_sent_bytes_delta": 111417.0,
+    "loki_write_sent_entries_delta": 1145.0,
+    "note": "loki_write_sent_bytes_total measures snappy-compressed protobuf wire bytes sent by Alloy; bytes_over_time measures uncompressed log-content bytes in Loki."
+  },
+  "by_service_and_severity": {
+    "query": "sum by (service_name, level) (count_over_time({service_name=~\".+\"}[133s]))",
+    "available": true,
+    "value": 1120.0,
+    "series": [
+      {
+        "metric": {
+          "level": "DEBUG",
+          "service_name": "fraud-check"
+        },
+        "value": 280.0
+      },
+      {
+        "metric": {
+          "level": "DEBUG",
+          "service_name": "ledger-service"
+        },
+        "value": 140.0
+      },
+      {
+        "metric": {
+          "level": "DEBUG",
+          "service_name": "payment-gateway"
+        },
+        "value": 280.0
+      },
+      {
+        "metric": {
+          "level": "INFO",
+          "service_name": "fraud-check"
+        },
+        "value": 140.0
+      },
+      {
+        "metric": {
+          "level": "INFO",
+          "service_name": "ledger-service"
+        },
+        "value": 140.0
+      },
+      {
+        "metric": {
+          "level": "INFO",
+          "service_name": "payment-gateway"
+        },
+        "value": 140.0
+      }
+    ]
+  },
+  "noise_and_audit_counts": {
+    "debug_heartbeats": {
+      "query": "sum(count_over_time({service_name=~\".+\", level=\"DEBUG\"} |= \"heartbeat_ok\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "health_probes": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"health_probe\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "warn_count": {
+      "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "error_count": {
+      "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "silent_settlement_mismatch_audit": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    }
+  },
+  "pii_leak_presence_counts": {
+    "raw_email_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |~ \"email=[^\\\\s\\\"]+?@\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "redacted_email_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"email=[REDACTED_EMAIL]\" [133s]))",
+      "available": true,
+      "value": 140.0
+    },
+    "raw_card_last4_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |~ \"card_last4=[0-9]{4}\" [133s]))",
+      "available": true,
+      "value": 0.0,
+      "series": []
+    },
+    "redacted_card_last4_occurrences": {
+      "query": "sum(count_over_time({service_name=~\".+\"} |= \"card_last4=****\" [133s]))",
+      "available": true,
+      "value": 140.0
+    },
+    "raw_pii_exported": false
+  },
+  "alloy_log_drops": {
+    "debug_heartbeat_dropped": 201.0,
+    "health_probe_dropped": 429.0
+  },
+  "trace_id_correlation_available": true
+}

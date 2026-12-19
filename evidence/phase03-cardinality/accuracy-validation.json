@@ -1,0 +1,33 @@
+{
+  "captured_at": "2026-12-19T07:30:43.635355+00:00",
+  "normal_benchmark_reconciliation": {
+    "client_pay_requests": 140,
+    "prometheus_gateway_pay_requests_delta": 140.0,
+    "request_count_exact_match": true,
+    "client_charged_inr_2xx": 263723.26,
+    "prometheus_gateway_ok_inr_delta": 263723.26,
+    "inr_volume_exact_match": true
+  },
+  "fault_observability": {
+    "gateway_503_5xx_increase": 8.8784,
+    "gateway_503_client_5xx": 11,
+    "silent_mismatch_prom_total": 20.0,
+    "silent_mismatch_client_count": 20
+  },
+  "exporter_and_scrape_integrity": {
+    "alloy_remote_write_samples_failed_total": 4000.0,
+    "prom_duplicate_timestamp_total": {
+      "query": "sum(prometheus_target_scrapes_sample_duplicate_timestamp_total)",
+      "available": true,
+      "value": 0.0,
+      "result_count": 1
+    },
+    "prom_out_of_order_total": {
+      "query": "sum(prometheus_target_scrapes_sample_out_of_order_total)",
+      "available": true,
+      "value": 0.0,
+      "result_count": 1
+    }
+  },
+  "forbidden_labels_on_targets": []
+}

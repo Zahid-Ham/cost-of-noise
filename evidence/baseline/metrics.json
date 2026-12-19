@@ -1,0 +1,145 @@
+{
+  "captured_at": "2026-12-19T07:19:46.973727+00:00",
+  "workload": {
+    "seed": 2026,
+    "duration_s": 120,
+    "actual_elapsed_s": 120.54,
+    "settle_s": 12,
+    "interval_s": 0.75,
+    "fault_mode": "normal",
+    "client_counts": {
+      "health_requests": 420,
+      "health_errors": 0,
+      "pay_requests": 140,
+      "pay_2xx": 140,
+      "pay_5xx": 0,
+      "pay_other": 0,
+      "high_value_requests": 14,
+      "slow_requests_gt_800ms": 0,
+      "silent_mismatches": 0,
+      "total_charged_inr_2xx": 263723.26000000007
+    }
+  },
+  "window": {
+    "start": "2026-12-19T07:17:34.434591+00:00",
+    "end": "2026-12-19T07:19:46.973727+00:00",
+    "window_sec": 133
+  },
+  "begin_snapshot": {
+    "prometheus_tsdb_head_series": {
+      "query": "prometheus_tsdb_head_series",
+      "available": true,
+      "value": 5730.0,
+      "result_count": 1
+    },
+    "fintech_http_requests_total_series": {
+      "query": "count(fintech_http_requests_total)",
+      "available": true,
+      "value": 1633.0,
+      "result_count": 1
+    },
+    "fintech_payment_volume_inr_total_series": {
+      "query": "count(fintech_payment_volume_inr_total)",
+      "available": true,
+      "value": 549.0,
+      "result_count": 1
+    },
+    "prometheus_tsdb_head_samples_appended_total": {
+      "query": "sum(prometheus_tsdb_head_samples_appended_total)",
+      "available": true,
+      "value": 149376.0,
+      "result_count": 1
+    }
+  },
+  "end_snapshot": {
+    "prometheus_tsdb_head_series": {
+      "query": "prometheus_tsdb_head_series",
+      "available": true,
+      "value": 6984.0,
+      "result_count": 1
+    },
+    "fintech_http_requests_total_series": {
+      "query": "count(fintech_http_requests_total)",
+      "available": true,
+      "value": 2076.0,
+      "result_count": 1
+    },
+    "fintech_payment_volume_inr_total_series": {
+      "query": "count(fintech_payment_volume_inr_total)",
+      "available": true,
+      "value": 692.0,
+      "result_count": 1
+    },
+    "prometheus_tsdb_head_samples_appended_total": {
+      "query": "sum(prometheus_tsdb_head_samples_appended_total)",
+      "available": true,
+      "value": 229767.0,
+      "result_count": 1
+    }
+  },
+  "derived": {
+    "actual_sample_ingestion_rate_per_s": 606.545,
+    "tsdb_head_series_delta": 1254.0
+  },
+  "label_cardinality": {
+    "user_id": {
+      "query": "count(count by (user_id) (fintech_http_requests_total))",
+      "available": true,
+      "value": 514.0,
+      "result_count": 1
+    },
+    "tx_id": {
+      "query": "count(count by (tx_id) (fintech_http_requests_total))",
+      "available": true,
+      "value": 692.0,
+      "result_count": 1
+    },
+    "request_id": {
+      "query": "count(count by (request_id) (fintech_http_requests_total))",
+      "available": true,
+      "value": 2076.0,
+      "result_count": 1
+    },
+    "instance_ip": {
+      "query": "count(count by (instance_ip) (fintech_http_requests_total))",
+      "available": true,
+      "value": 3.0,
+      "result_count": 1
+    }
+  },
+  "red_and_business_metrics": {
+    "request_rate_per_s": {
+      "query": "sum(rate(fintech_http_requests_total[133s]))",
+      "available": true,
+      "value": 0.0,
+      "result_count": 1
+    },
+    "error_rate_5xx_per_s": {
+      "query": "sum(rate(fintech_http_requests_total{status_code=~\"5..\"}[133s]))",
+      "available": false,
+      "value": null,
+      "result_count": 0
+    },
+    "p95_latency_s": {
+      "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[133s])))",
+      "available": true,
+      "value": 0.0927304972381926,
+      "result_count": 1
+    },
+    "inr_payment_volume_delta": {
+      "query": "sum(increase(fintech_payment_volume_inr_total[133s]))",
+      "available": true,
+      "value": 0.0,
+      "result_count": 1
+    },
+    "silent_settlement_mismatch_total": {
+      "query": "sum(fintech_silent_settlement_mismatch_total)",
+      "available": false,
+      "value": null,
+      "result_count": 0
+    }
+  },
+  "notes": [
+    "Prometheus TSDB retains stale series across the 6h retention window; compare both end-of-window counts and delta over the benchmark."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "captured_at": "2026-12-19T07:30:43.635355+00:00",
+  "window": {
+    "start": "2026-12-19T07:28:31.230484+00:00",
+    "end": "2026-12-19T07:30:43.635355+00:00",
+    "elapsed_s": 132.4
+  },
+  "alloy_span_pipeline": {
+    "begin": {
+      "otelcol_receiver_accepted_spans_total": 34706.0,
+      "otelcol_exporter_sent_spans_total": 34706.0,
+      "otelcol_exporter_send_failed_spans_total": 0.0,
+      "otelcol_receiver_accepted_log_records_total": 15967.0,
+      "otelcol_exporter_loki_entries_total": 15967.0,
+      "loki_write_sent_entries_total": 15894.0,
+      "loki_write_sent_bytes_total": 1600621.0,
+      "loki_write_encoded_bytes_total": 1600621.0,
+      "prometheus_remote_storage_samples_total": 587558.0,
+      "prometheus_remote_storage_samples_failed_total": 4000.0
+    },
+    "end": {
+      "otelcol_receiver_accepted_spans_total": 38463.0,
+      "otelcol_exporter_sent_spans_total": 38463.0,
+      "otelcol_exporter_send_failed_spans_total": 0.0,
+      "otelcol_receiver_accepted_log_records_total": 17702.0,
+      "otelcol_exporter_loki_entries_total": 17702.0,
+      "loki_write_sent_entries_total": 17702.0,
+      "loki_write_sent_bytes_total": 1779497.0,
+      "loki_write_encoded_bytes_total": 1779497.0,
+      "prometheus_remote_storage_samples_total": 589339.0,
+      "prometheus_remote_storage_samples_failed_total": 4000.0
+    },
+    "received_spans_delta": 3757.0,
+    "exported_spans_delta": 3757.0,
+    "received_spans_per_sec": 28.375,
+    "exported_spans_per_sec": 28.375
+  },
+  "tempo_search_samples": {
+    "note": "Tempo /api/search is bounded by limit=100 and used for qualitative/retention verification, not total ingestion count.",
+    "health_check_traces": {
+      "query": "{name=\"GET /health\"}",
+      "available": true,
+      "returned_count": 100,
+      "limit": 100,
+      "truncated": true,
+      "sample_trace_ids": [
+        "4f78ce73b62cc27adccd1bcb7eb53de0",
+        "2920c02fb5fd91846272b753d704d539",
+        "85765a542cb7dec7c779a9aa68f4ed6d",
+        "4ef64533f5cb46b11b3ce44a934d70af",
+        "18b83d1806447b9441b02bf13812b0fc"
+      ]
+    },
+    "routine_pay_traces": {
+      "query": "{name=\"payment.authorize\"}",
+      "available": true,
+      "returned_count": 100,
+      "limit": 100,
+      "truncated": true,
+      "sample_trace_ids": [
+        "e22e9d61a439254a9c4e70a3a66da59b",
+        "927559efedd283a80ab7330741e029d0",
+        "749b68454acb471ffc445d3f663ab099",
+        "4086c620a2dcfe9f8244940f57ee6af7",
+        "a0ca642a90bb1ae8411f79725da2a530"
+      ]
+    },
+    "error_traces": {
+      "query": "{status=error}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "slow_traces_gt_800ms": {
+      "query": "{duration>800ms}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "high_value_inr_traces": {
+      "query": "{span.fintech.amount_inr>=5000}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "silent_mismatch_traces": {
+      "query": "{span.fintech.silent_mismatch=true}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    }
+  },
+  "sampling_policy_attributes": {
+    "health_drop_target": "http.route=\"/health\" or span.name=\"GET /health\"",
+    "high_value_threshold_inr": 5000.0,
+    "high_value_attribute": "fintech.amount_inr",
+    "slow_threshold_ms": 800,
+    "silent_mismatch_attribute": "fintech.silent_mismatch",
+    "error_condition": "status_code == ERROR or span.error == true"
+  }
+}

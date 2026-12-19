@@ -1,0 +1,129 @@
+{
+  "captured_at": "2026-12-19T09:43:51.270400+00:00",
+  "normal_benchmark": {
+    "health_sent": 420,
+    "health_retained": 0,
+    "high_value_sent": 14,
+    "high_value_retained": 14,
+    "total_traces_sampled_true": 31.0,
+    "total_traces_sampled_false": 630.0
+  },
+  "fault_replay": {
+    "gateway_503": {
+      "client": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 9,
+        "pay_5xx": 11,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 3655.95
+      },
+      "prometheus": {
+        "5xx_counter_delta": 11.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0868334666800013,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "tempo_counts": {
+        "error": 9,
+        "slow": 0,
+        "silent_mismatch": 0
+      }
+    },
+    "slow_settlement": {
+      "client": {
+        "health_requests": 15,
+        "health_errors": 0,
+        "pay_requests": 5,
+        "pay_2xx": 5,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 5,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2125.69
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 2.4000012500625028,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "tempo_counts": {
+        "error": 0,
+        "slow": 5,
+        "silent_mismatch": 0
+      }
+    },
+    "fraud_timeout": {
+      "client": {
+        "health_requests": 24,
+        "health_errors": 0,
+        "pay_requests": 8,
+        "pay_2xx": 4,
+        "pay_5xx": 4,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 4,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 22881.37
+      },
+      "prometheus": {
+        "5xx_counter_delta": 4.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 2.3875006250312514,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 0.0
+      },
+      "tempo_counts": {
+        "error": 4,
+        "slow": 4,
+        "silent_mismatch": 0
+      }
+    },
+    "silent_mismatch": {
+      "client": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 20,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 20,
+        "total_charged_inr_2xx": 31215.44000000001
+      },
+      "prometheus": {
+        "5xx_counter_delta": 0.0,
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[32s])))",
+          "available": true,
+          "value": 0.0757536802539129,
+          "result_count": 1
+        },
+        "silent_mismatch_delta": 20.0
+      },
+      "tempo_counts": {
+        "error": 0,
+        "slow": 0,
+        "silent_mismatch": 20
+      }
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "captured_at": "2026-12-19T09:25:05.555280+00:00",
+  "healthy_checks": {
+    "list_datasources": "{\"datasources\":[{\"id\":2,\"uid\":\"loki\",\"name\":\"Loki\",\"type\":\"loki\",\"isDefault\":false},{\"id\":1,\"uid\":\"prometheus\",\"name\":\"Prometheus\",\"type\":\"prometheus\",\"isDefault\":true},{\"id\":3,\"uid\":\"tempo\",\"name\":\"Tempo\",\"type\":\"tempo\",\"isDefault\":false}],\"total\":3,\"hasMore\":false}",
+    "search_dashboards_kuberpay": "{\"dashboards\":[{\"uid\":\"kuberpay-overview\",\"title\":\"KuberPay \u2014 Executive Optimisation Overview\",\"url\":\"/d/kuberpay-overview/kuberpay-e28094-executive-optimisation-overview\",\"type\":\"dash-db\",\"folderUid\":\"ag7qb61qghou8f\",\"folderTitle\":\"KuberPay Intelligence\",\"tags\":[\"cost-of-noise\",\"kuberpay\"]},{\"uid\":\"kuberpay-incidents\",\"title\":\"KuberPay \u2014 Financial Integrity \\u0026 Incident Command Center\",\"url\":\"/d/kuberpay-incidents/c54dba7\",\"type\":\"dash-db\",\"folderUid\":\"ag7qb61qghou8f\",\"folderTitle\":\"KuberPay Intelligence\",\"tags\":[\"cost-of-noise\",\"kuberpay\"]},{\"uid\":\"kuberpay-logs\",\"title\":\"KuberPay \u2014 Log Noise \\u0026 Privacy Intelligence\",\"url\":\"/d/kuberpay-logs/kuberpay-e28094-log-noise-and-privacy-intelligence\",\"type\":\"dash-db\",\"folderUid\":\"ag7qb61qghou8f\",\"folderTitle\":\"KuberPay Intelligence\",\"tags\":[\"cost-of-noise\",\"kuberpay\"]},{\"uid\":\"kuberpay-metrics\",\"title\":\"KuberPay \u2014 Metric Cardinality Intelligence\",\"url\":\"/d/kuberpay-metrics/kuberpay-e28094-metric-cardinality-intelligence\",\"type\":\"dash-d",
+    "get_dashboard_by_uid_overview_len": 9208,
+    "list_alert_rules": [
+      {
+        "uid": "",
+        "title": "Silent Settlement Mismatch \u2014 Critical",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "last_evaluation": "2026-12-19T09:24:50Z",
+        "labels": {
+          "category": "financial_integrity",
+          "service": "payment-gateway",
+          "severity": "critical"
+        },
+        "annotations": {
+          "impact": "Customers are charged full INR while ledger-service posts divergent settled amounts.",
+          "investigation": "Query Loki {service_name=~\"payment-gateway|ledger-service\"} |= \"SILENT_SETTLEMENT_MISMATCH\" and Tempo {span.fintech.silent_mismatch=true}.",
+          "runbook_url": "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D~%5C%22payment-gateway%7Cledger-service%5C%22%7D%20%7C%3D%20%5C%22SILENT_SETTLEMENT_MISMATCH%5C%22%22%7D%5D",
+          "summary": "Silent settlement mismatch detected on HTTP 200 payments"
+        }
+      },
+      {
+        "uid": "",
+        "title": "High-Value Payment Failure \u2014 Critical",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "for": "10s",
+        "last_evaluation": "2026-12-19T09:25:00Z",
+        "labels": {
+          "category": "financial_availability",
+          "service": "payment-gateway",
+          "severity": "critical"
+        },
+        "annotations": {
+          "impact": "High-value merchant settlements are failing with HTTP 5xx.",
+          "investigation": "Query Loki {service_name=\"payment-gateway\", level=\"ERROR\"} and Tempo {span.fintech.high_value=true && status=error}.",
+          "runbook_url": "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22tempo%22,%7B%22query%22:%22%7Bspan.fintech.high_value%3Dtrue%20%26%26%20status%3Derror%7D%22%7D%5D",
+          "summary": "High-value INR (>= 5000) payment failure ratio exceeds 5%"
+        }
+      },
+      {
+        "uid": "",
+        "title": "Payment Gateway Availability \u2014 Critical",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "for": "10s",
+        "last_evaluation": "2026-12-19T09:25:00Z",
+        "labels": {
+          "category": "availability",
+          "service": "payment-gateway",
+          "severity": "critical"
+        },
+        "annotations": {
+          "impact": "Checkout payment authorizations are failing for customers.",
+          "investigation": "Query Loki {service_name=\"payment-gateway\", level=\"ERROR\"} |= \"payment_gateway_rejected\" and Tempo {resource.service.name=\"payment-gateway\" && status=error}.",
+          "runbook_url": "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D%5C%22payment-gateway%5C%22,level%3D%5C%22ERROR%5C%22%7D%22%7D%5D",
+          "summary": "Payment Gateway POST /pay HTTP 5xx error ratio exceeds 5%"
+        }
+      },
+      {
+        "uid": "",
+        "title": "Settlement Latency Degradation \u2014 Warning",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "for": "10s",
+        "last_evaluation": "2026-12-19T09:25:00Z",
+        "labels": {
+          "category": "latency",
+          "service": "payment-gateway",
+          "severity": "warning"
+        },
+        "annotations": {
+          "impact": "Slow settlement degrades checkout experience and risks upstream timeouts.",
+          "investigation": "Query Tempo {resource.service.name=\"payment-gateway\" && duration>800ms} and check fintech.settlement_delay_s.",
+          "runbook_url": "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22tempo%22,%7B%22query%22:%22%7Bresource.service.name%3D%5C%22payment-gateway%5C%22%20%26%26%20duration%3E800ms%7D%22%7D%5D",
+          "summary": "Payment Gateway POST /pay p95 server latency exceeds 800ms"
+        }
+      },
+      {
+        "uid": "",
+        "title": "Fraud Service Degradation \u2014 Warning",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "for": "10s",
+        "last_evaluation": "2026-12-19T09:25:00Z",
+        "labels": {
+          "category": "dependency",
+          "service": "fraud-check",
+          "severity": "warning"
+        },
+        "annotations": {
+          "impact": "Fraud scoring timeouts block payment authorizations and trigger gateway 502 errors.",
+          "investigation": "Query Loki {service_name=\"fraud-check\", level=\"ERROR\"} |= \"fraud_model_timeout\" and Tempo {resource.service.name=\"fraud-check\" && span.http.status_code>=500}.",
+          "runbook_url": "http://localhost:3000/explore?left=%5B%22now-15m%22,%22now%22,%22loki%22,%7B%22expr%22:%22%7Bservice_name%3D%5C%22fraud-check%5C%22,level%3D%5C%22ERROR%5C%22%7D%22%7D%5D",
+          "summary": "Fraud Check HTTP 504 timeout ratio exceeds 5%"
+        }
+      },
+      {
+        "uid": "",
+        "title": "Telemetry Pipeline Failure \u2014 Critical",
+        "state": "normal",
+        "health": "ok",
+        "rule_group": "KuberPay \u2014 Financial & Operational Reliability",
+        "for": "10s",
+        "last_evaluation": "2026-12-19T09:24:50Z",
+        "labels": {
+          "category": "observability",
+          "service": "alloy",
+          "severity": "critical"
+        },
+        "annotations": {
+          "impact": "Observability blind spot: metrics, logs, or traces may be lost.",
+          "investigation": "Check Alloy container health, http://localhost:12345/-/ready, and otelcol_exporter_send_failed_spans_total.",
+          "runbook_url": "http://localhost:12345/",
+          "summary": "Grafana Alloy target down or telemetry export failures detected"
+        }
+      }
+    ],
+    "query_prometheus_sample_rate": "{\"data\":[{\"metric\":{},\"value\":[1797672305.449,\"278.92350771145385\"]}]}",
+    "query_prometheus_span_rate": "{\"data\":[{\"metric\":{},\"value\":[1797672305.468,\"4.15583261106296\"]}]}",
+    "query_prometheus_alloy_up": "{\"data\":[{\"metric\":{},\"value\":[1797672305.491,\"1\"]}]}",
+    "query_loki_raw_email_5m": "{\"data\":[],\"hints\":{\"summary\":\"The Loki query returned no log entries for the specified time range.\",\"possibleCauses\":[\"The stream selector labels may not match any log streams\",\"No logs were ingested during the specified time range\",\"The filter expression may be too restrictive\",\"The label values in the selector may be misspelled or incorrect\",\"Line filter expressions may be filtering out all matching logs\"],\"suggestedActions\":[\"Use list_loki_label_names to verify available labels\",\"Use list_loki_label_values to check values for specific labels\",\"Use query_loki_stats to check if logs exist for the stream selector\",\"Try expanding the time range to see if logs exist in a different period\",\"Try removing pipeline stages to see if the base stream selector matches any logs\",\"Verify regex patterns are correct - use list_loki_label_values to see actual values\"],\"debug\":{\"timeRange\":\"2026-12-19T08:25:05Z to 2026-12-19T09:25:05Z\"}},\"metadata\":{\"linesReturned\":0,\"maxLinesAllowed\":5,\"resultsTruncated\":false,\"totalLinesScanned\":41838,\"startTime\":\"2026-12-19T08:25:05Z\",\"endTime\":\"2026-12-19T09:25:05Z\"}}"
+  },
+  "tempo_tools_available": []
+}

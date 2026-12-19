@@ -55,8 +55,12 @@ def test_happy_payment_and_high_cardinality_metrics(monkeypatch) -> None:
     assert body["settled_inr"] == 1250.0
 
     metrics_text = client.get("/metrics").text
-    assert 'user_id="usr_99991"' in metrics_text
-    assert "tx_id=" in metrics_text
+    assert "fintech_http_requests_total{" in metrics_text
+    assert "fintech_payment_volume_inr_total{" in metrics_text
+    assert 'corridor="upi_collect"' in metrics_text
+    assert 'merchant_tier="retail"' in metrics_text
+    for forbidden in ("user_id=", "tx_id=", "request_id=", "instance_ip="):
+        assert forbidden not in metrics_text
 
 
 def test_silent_mismatch_fault_mode(monkeypatch) -> None:

@@ -1,0 +1,518 @@
+{
+  "captured_at": "2026-12-19T07:19:47.724337+00:00",
+  "fault_duration_s": 10,
+  "modes": {
+    "gateway_503": {
+      "window": {
+        "start": "2026-12-19T07:19:47.729427+00:00",
+        "end": "2026-12-19T07:20:01.853591+00:00"
+      },
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 6,
+        "pay_5xx": 14,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2848.9500000000003
+      },
+      "prometheus": {
+        "5xx_count_increase": {
+          "query": "sum(increase(fintech_http_requests_total{status_code=~\"5..\"}[30s]))",
+          "available": true,
+          "value": 0.0,
+          "result_count": 1
+        },
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 0.05842249641333223,
+          "result_count": 1
+        },
+        "silent_mismatch_total": {
+          "query": "sum(fintech_silent_settlement_mismatch_total)",
+          "available": false,
+          "value": null,
+          "result_count": 0
+        }
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[30s]))",
+          "available": true,
+          "value": 14.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[30s]))",
+          "available": true,
+          "value": 1.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [30s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 6,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "221bf1433ae7b5400394db1a5551f677",
+            "47bb7d85eed6e034c3418be491261c77",
+            "6b6631d161085a5273bcc73466c86354",
+            "a65243733222ad4b2d4f2442a04c8b2",
+            "2345f5941401f1232a97a3fe9ac73941"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T07:20:02.056285+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Legacy Latency Warning (Too Sensitive - 20ms)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Duplicate Latency Check (Redundant Rule)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Traffic Active Noise Ping",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "TSDB Active Series Over 200",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 3
+      }
+    },
+    "slow_settlement": {
+      "window": {
+        "start": "2026-12-19T07:20:02.073841+00:00",
+        "end": "2026-12-19T07:20:18.464299+00:00"
+      },
+      "client_counts": {
+        "health_requests": 18,
+        "health_errors": 0,
+        "pay_requests": 6,
+        "pay_2xx": 6,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 0,
+        "slow_requests_gt_800ms": 6,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 2471.12
+      },
+      "prometheus": {
+        "5xx_count_increase": {
+          "query": "sum(increase(fintech_http_requests_total{status_code=~\"5..\"}[30s]))",
+          "available": true,
+          "value": 0.0,
+          "result_count": 1
+        },
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 1.6000062492499236,
+          "result_count": 1
+        },
+        "silent_mismatch_total": {
+          "query": "sum(fintech_silent_settlement_mismatch_total)",
+          "available": false,
+          "value": null,
+          "result_count": 0
+        }
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[30s]))",
+          "available": true,
+          "value": 13.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[30s]))",
+          "available": true,
+          "value": 1.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [30s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 5,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "d7f15dddb93b5cfe3c82659870d7a191",
+            "77295e04f43e8e85513ea0ac17471a87",
+            "8630606807a6e792cf113788b8cf952e",
+            "318046e29261f73e6a7b3c8317255c64",
+            "eee352e048a541cf51aa420d7e4c274f"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T07:20:18.631022+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Legacy Latency Warning (Too Sensitive - 20ms)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Duplicate Latency Check (Redundant Rule)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Traffic Active Noise Ping",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "TSDB Active Series Over 200",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 3
+      }
+    },
+    "fraud_timeout": {
+      "window": {
+        "start": "2026-12-19T07:20:18.647753+00:00",
+        "end": "2026-12-19T07:20:32.962209+00:00"
+      },
+      "client_counts": {
+        "health_requests": 18,
+        "health_errors": 0,
+        "pay_requests": 6,
+        "pay_2xx": 1,
+        "pay_5xx": 5,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 5,
+        "silent_mismatches": 0,
+        "total_charged_inr_2xx": 132.75
+      },
+      "prometheus": {
+        "5xx_count_increase": {
+          "query": "sum(increase(fintech_http_requests_total{status_code=~\"5..\"}[30s]))",
+          "available": true,
+          "value": 0.0,
+          "result_count": 1
+        },
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 2.3312476561328066,
+          "result_count": 1
+        },
+        "silent_mismatch_total": {
+          "query": "sum(fintech_silent_settlement_mismatch_total)",
+          "available": false,
+          "value": null,
+          "result_count": 0
+        }
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[30s]))",
+          "available": true,
+          "value": 4.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[30s]))",
+          "available": true,
+          "value": 1.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [30s]))",
+          "available": true,
+          "value": 0.0,
+          "series": []
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 2,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "49130903f66fc63618213428570206a2",
+            "c114a267b7a99b469fc088bc07abe2b8"
+          ]
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 2,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "49130903f66fc63618213428570206a2",
+            "c114a267b7a99b469fc088bc07abe2b8"
+          ]
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T07:20:33.355939+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Legacy Latency Warning (Too Sensitive - 20ms)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Duplicate Latency Check (Redundant Rule)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Traffic Active Noise Ping",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "TSDB Active Series Over 200",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 3
+      }
+    },
+    "silent_mismatch": {
+      "window": {
+        "start": "2026-12-19T07:20:33.387852+00:00",
+        "end": "2026-12-19T07:20:47.684083+00:00"
+      },
+      "client_counts": {
+        "health_requests": 60,
+        "health_errors": 0,
+        "pay_requests": 20,
+        "pay_2xx": 20,
+        "pay_5xx": 0,
+        "pay_other": 0,
+        "high_value_requests": 1,
+        "slow_requests_gt_800ms": 0,
+        "silent_mismatches": 20,
+        "total_charged_inr_2xx": 31027.97000000001
+      },
+      "prometheus": {
+        "5xx_count_increase": {
+          "query": "sum(increase(fintech_http_requests_total{status_code=~\"5..\"}[30s]))",
+          "available": true,
+          "value": 0.0,
+          "result_count": 1
+        },
+        "p95_latency_s": {
+          "query": "histogram_quantile(0.95, sum by (le) (rate(fintech_request_duration_seconds_bucket[30s])))",
+          "available": true,
+          "value": 1.9366688608080378,
+          "result_count": 1
+        },
+        "silent_mismatch_total": {
+          "query": "sum(fintech_silent_settlement_mismatch_total)",
+          "available": true,
+          "value": 12.0,
+          "result_count": 1
+        }
+      },
+      "loki": {
+        "error_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"ERROR\"}[30s]))",
+          "available": true,
+          "value": 23.0
+        },
+        "warn_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\", level=\"WARN\"}[30s]))",
+          "available": true,
+          "value": 19.0
+        },
+        "silent_mismatch_logs": {
+          "query": "sum(count_over_time({service_name=~\".+\"} |= \"SILENT_SETTLEMENT_MISMATCH\" [30s]))",
+          "available": true,
+          "value": 18.0
+        }
+      },
+      "tempo": {
+        "error_traces": {
+          "query": "{status=error}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "slow_traces_gt_800ms": {
+          "query": "{duration>800ms}",
+          "available": true,
+          "returned_count": 0,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": []
+        },
+        "silent_mismatch_traces": {
+          "query": "{span.fintech.silent_mismatch=true}",
+          "available": true,
+          "returned_count": 18,
+          "limit": 20,
+          "truncated": false,
+          "sample_trace_ids": [
+            "14b6fe68aed2329e2a84fa624af1a984",
+            "43e5e9fe86601b17136310cc77ffc2e6",
+            "dca088ca94196c0cdebe53445302c4b8",
+            "393f9c69e778d10eda85feefade1c89",
+            "931c5583c4b077bfbf1c7e7c91a76d62"
+          ]
+        }
+      },
+      "alerts": {
+        "captured_at": "2026-12-19T07:20:47.904880+00:00",
+        "rules_endpoint_status": 200,
+        "alertmanager_endpoint_status": 200,
+        "rules": [
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Legacy Latency Warning (Too Sensitive - 20ms)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Duplicate Latency Check (Redundant Rule)",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "Traffic Active Noise Ping",
+            "state": "inactive",
+            "health": "ok",
+            "alerts_count": 1
+          },
+          {
+            "group": "noisy_legacy_alerts",
+            "folder": "Fintech-Noise",
+            "name": "TSDB Active Series Over 200",
+            "state": "firing",
+            "health": "ok",
+            "alerts_count": 1
+          }
+        ],
+        "active_alertmanager_alerts": 3
+      }
+    }
+  },
+  "restored_fault_mode": "normal"
+}

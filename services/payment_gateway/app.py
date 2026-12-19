@@ -196,4 +196,5 @@ async def process_payment(req: PayRequest) -> dict[str, object]:
                 duration_s=time.perf_counter() - t0,
                 amount_inr=req.amount_inr,
                 merchant_tier=req.merchant_tier,
+                corridor=req.corridor,
             )

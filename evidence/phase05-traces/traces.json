@@ -1,0 +1,115 @@
+{
+  "captured_at": "2026-12-19T08:46:04.168845+00:00",
+  "window": {
+    "start": "2026-12-19T08:43:41.644336+00:00",
+    "end": "2026-12-19T08:46:04.168845+00:00",
+    "elapsed_s": 142.52
+  },
+  "alloy_span_pipeline": {
+    "begin": {
+      "otelcol_receiver_accepted_spans_total": 636.0,
+      "otelcol_exporter_sent_spans_total": 152367.0,
+      "otelcol_exporter_send_failed_spans_total": 0.0,
+      "otelcol_receiver_accepted_log_records_total": 290.0,
+      "otelcol_exporter_loki_entries_total": 80157.0,
+      "loki_write_sent_entries_total": 71752.0,
+      "loki_write_sent_bytes_total": 7070537.0,
+      "loki_write_encoded_bytes_total": 7070537.0,
+      "loki_process_dropped_debug_heartbeat": 2610.0,
+      "loki_process_dropped_health_probe": 5747.0,
+      "prometheus_remote_storage_samples_total": 757265.0,
+      "prometheus_remote_storage_samples_failed_total": 4000.0,
+      "tail_sampling_global_sampled_true": 1.0,
+      "tail_sampling_global_sampled_false": 50.0
+    },
+    "end": {
+      "otelcol_receiver_accepted_spans_total": 4382.0,
+      "otelcol_exporter_sent_spans_total": 152792.0,
+      "otelcol_exporter_send_failed_spans_total": 0.0,
+      "otelcol_receiver_accepted_log_records_total": 2033.0,
+      "otelcol_exporter_loki_entries_total": 81896.0,
+      "loki_write_sent_entries_total": 72910.0,
+      "loki_write_sent_bytes_total": 7186653.0,
+      "loki_write_encoded_bytes_total": 7186653.0,
+      "loki_process_dropped_debug_heartbeat": 2820.0,
+      "loki_process_dropped_health_probe": 6166.0,
+      "prometheus_remote_storage_samples_total": 777975.0,
+      "prometheus_remote_storage_samples_failed_total": 4000.0,
+      "tail_sampling_global_sampled_true": 26.0,
+      "tail_sampling_global_sampled_false": 672.0
+    },
+    "received_spans_delta": 3746.0,
+    "exported_spans_delta": 425.0,
+    "dropped_spans_delta": 3321.0,
+    "received_spans_per_sec": 26.283,
+    "exported_spans_per_sec": 2.982,
+    "spans_exported_per_pay_request": 3.08,
+    "traces_sampled_true_delta": 25.0,
+    "traces_sampled_false_delta": 622.0
+  },
+  "tempo_search_samples": {
+    "note": "Tempo /api/search is bounded by limit=100 and used for qualitative/retention verification, not total ingestion count.",
+    "health_check_traces": {
+      "query": "{name=\"GET /health\"}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "routine_pay_traces": {
+      "query": "{name=\"payment.authorize\"}",
+      "available": true,
+      "returned_count": 24,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": [
+        "276ac46a7717599412054514f00fa322",
+        "4b373075e69759bc7e6c40509c886ee9",
+        "dfb8ec6a5e10219d0e3941367cc5aa1",
+        "6df7b2dacf371e93fc65acb57b6c3b18",
+        "ced2f9af8a9535854835b00fab7c9c1c"
+      ]
+    },
+    "error_traces": {
+      "query": "{status=error}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "slow_traces_gt_800ms": {
+      "query": "{duration>800ms}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "high_value_inr_traces": {
+      "query": "{span.fintech.amount_inr>=5000}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    },
+    "silent_mismatch_traces": {
+      "query": "{span.fintech.silent_mismatch=true}",
+      "available": true,
+      "returned_count": 0,
+      "limit": 100,
+      "truncated": false,
+      "sample_trace_ids": []
+    }
+  },
+  "sampling_policy_attributes": {
+    "health_drop_target": "http.route=\"/health\" or span.name=\"GET /health\"",
+    "high_value_threshold_inr": 5000.0,
+    "high_value_attribute": "fintech.amount_inr",
+    "slow_threshold_ms": 800,
+    "silent_mismatch_attribute": "fintech.silent_mismatch",
+    "error_condition": "status_code == ERROR or span.error == true"
+  }
+}

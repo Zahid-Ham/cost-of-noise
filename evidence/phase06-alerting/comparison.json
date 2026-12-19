@@ -1,0 +1,14 @@
+{
+  "baseline_rules_count": 4,
+  "baseline_firing_on_normal": 3,
+  "optimised_rules_count": 6,
+  "optimised_firing_on_normal": 0,
+  "removed_legacy_rules": [
+    "Legacy Latency Warning (Too Sensitive - 20ms)",
+    "Duplicate Latency Check (Redundant Rule)",
+    "Traffic Active Noise Ping",
+    "TSDB Active Series Over 200"
+  ],
+  "all_6_fault_scenarios_fired": true,
+  "all_6_alerts_recovered": true
+}

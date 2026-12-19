@@ -23,17 +23,23 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 
-# Deliberately high-cardinality metrics (Trap 1: unbounded user_id, tx_id, request_id, instance_ip)
+# Bounded RED & business metrics (unbounded user_id, tx_id, request_id, instance_ip removed)
 FINTECH_REQUESTS_TOTAL = Counter(
     "fintech_http_requests_total",
-    "Total HTTP requests across fintech services (intentionally over-labeled)",
-    ["service", "endpoint", "status_code", "user_id", "tx_id", "request_id", "instance_ip"],
+    "Total HTTP requests across fintech services",
+    ["service", "endpoint", "status_code"],
 )
 
 FINTECH_PAYMENT_VOLUME_INR = Counter(
     "fintech_payment_volume_inr_total",
-    "Payment volume in INR (intentionally includes unbounded tx_id and merchant_tier)",
-    ["service", "status", "merchant_tier", "user_id", "tx_id"],
+    "Payment volume in INR by service, status, corridor, and merchant_tier",
+    ["service", "status", "corridor", "merchant_tier"],
+)
+
+FINTECH_HIGH_VALUE_PAYMENTS = Counter(
+    "fintech_high_value_payments_total",
+    "High-value INR payment attempts (>= 5000 INR) by service, status, and corridor",
+    ["service", "status", "corridor"],
 )
 
 FINTECH_REQUEST_DURATION_SECONDS = Histogram(
@@ -166,17 +172,14 @@ def record_high_cardinality_metric(
     duration_s: float,
     amount_inr: float = 0.0,
     merchant_tier: str = "standard",
+    corridor: str = "unknown",
 ) -> None:
-    """Record metrics carrying intentional high-cardinality labels."""
-    host_ip = socket.gethostname()
+    """Record bounded RED and business metrics (unbounded identifiers are excluded)."""
+    _ = (user_id, tx_id, request_id)
     FINTECH_REQUESTS_TOTAL.labels(
         service=service,
         endpoint=endpoint,
         status_code=str(status_code),
-        user_id=user_id,
-        tx_id=tx_id,
-        request_id=request_id,
-        instance_ip=host_ip,
     ).inc()
 
     status_bucket = "error" if status_code >= 500 else ("client_err" if status_code >= 400 else "ok")
@@ -190,10 +193,16 @@ def record_high_cardinality_metric(
         FINTECH_PAYMENT_VOLUME_INR.labels(
             service=service,
             status=status_bucket,
+            corridor=corridor,
             merchant_tier=merchant_tier,
-            user_id=user_id,
-            tx_id=tx_id,
         ).inc(amount_inr)
+
+    if amount_inr >= 5000.0:
+        FINTECH_HIGH_VALUE_PAYMENTS.labels(
+            service=service,
+            status=status_bucket,
+            corridor=corridor,
+        ).inc()
 
 
 def emit_noisy_request_logs(
